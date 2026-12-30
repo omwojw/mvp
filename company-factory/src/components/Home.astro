@@ -1,0 +1,33 @@
+---
+import { products, t } from '../content.js'
+import Drawing from './Drawing.astro'
+import Layout from './Layout.astro'
+const { lang } = Astro.props, c = t[lang], base = lang === 'en' ? '/en/' : '/'
+const kinds = [...new Map(products.map(p => [p.kind, p[lang][2]]))]
+---
+<Layout lang={lang}>
+  <section class="hero"><div><h1>{c.h1[0]}<br />{c.h1[1]}</h1><p>{c.lead}</p><a class="btn" href="#contact">{c.cta}</a><a class="more" href="#products">{c.see}</a></div><Drawing name="shaft" /></section>
+  <dl class="facts">{c.facts.map(f => <div><dt>{f[2]}</dt><dd>{f[0]}<small>{f[1]}</small></dd></div>)}</dl>
+  <section id="products"><div class="row"><h2>{c.products}</h2><div class="tabs"><button data-kind="" aria-pressed="true">{c.all}</button>{kinds.map(([k, n]) => <button data-kind={k} aria-pressed="false">{n}</button>)}</div></div>
+    <div class="items">{products.map(p => <a href={`${base}products/${p.slug}/`} data-kind={p.kind}><Drawing name={p.slug} /><h3>{p[lang][0]}</h3><p>{p[lang][1]}</p><span>{c.detail}</span></a>)}</div></section>
+  <section class="flow"><h2>{c.flow}</h2><ol>{c.steps.map(s => <li><h3>{s[0]}</h3><p>{s[1]}</p></li>)}</ol></section>
+  <section id="quality" class="quality"><div><h2>{c.quality}</h2><p>{c.qlead}</p></div><table><thead><tr>{c.cols.map(x => <th>{x}</th>)}</tr></thead><tbody>{c.machines.map(m => <tr><th scope="row">{m[0]}</th><td>{m[1]}</td><td>{m[2]}</td></tr>)}</tbody></table></section>
+  <section id="contact" class="contact"><div><h2>{c.contact}</h2><p>{c.clead}</p><dl>{c.info.map(i => <div><dt>{i[0]}</dt><dd>{i[1]}</dd></div>)}</dl></div>
+    <form data-mail={c.info[2][1]} data-labels={JSON.stringify(c.form)}><label>{c.form.company}<input name="company" required maxlength="60" /></label><label>{c.form.person}<input name="person" required maxlength="40" /></label><label>{c.form.product}<select name="product"><option value={c.form.any}>{c.form.any}</option>{products.map(p => <option value={p[lang][0]} data-slug={p.slug}>{p[lang][0]}</option>)}</select></label><label>{c.form.qty}<input name="qty" type="number" min="1" value="10" required /></label><label class="full">{c.form.memo}<textarea name="memo" rows="4" maxlength="1000"></textarea></label><button class="btn">{c.form.send}</button></form></section>
+</Layout>
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('.tabs button')
+  tabs.forEach(b => b.addEventListener('click', () => {
+    tabs.forEach(x => x.setAttribute('aria-pressed', String(x === b)))
+    document.querySelectorAll<HTMLElement>('.items a').forEach(a => { a.hidden = !!b.dataset.kind && a.dataset.kind !== b.dataset.kind })
+  }))
+  const form = document.querySelector<HTMLFormElement>('form')!, slug = new URLSearchParams(location.search).get('product')
+  const option = [...form.querySelectorAll('option')].find(o => o.dataset.slug === slug)
+  if (option) option.selected = true
+  form.addEventListener('submit', e => {
+    e.preventDefault()
+    const l = JSON.parse(form.dataset.labels!), d = new FormData(form)
+    const body = ['company', 'person', 'product', 'qty', 'memo'].map(k => `${l[k]}: ${d.get(k)}`).join('\n')
+    location.href = `mailto:${form.dataset.mail}?subject=${encodeURIComponent(`[${d.get('company')}] ${d.get('product')}`)}&body=${encodeURIComponent(body)}`
+  })
+</script>

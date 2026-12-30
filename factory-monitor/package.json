@@ -1,0 +1,26 @@
+{
+  "name": "factory-monitor",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && vite build web",
+    "start": "tsx server/index.ts",
+    "test": "tsx --test server/alarm.test.ts"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.11.1",
+    "express": "^5.3.0",
+    "vue": "^3.5.48",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/express": "^5.0.6",
+    "@types/node": "^20.19.43",
+    "@types/ws": "^8.18.2",
+    "@vitejs/plugin-vue": "^5.2.4",
+    "tsx": "^4.23.18",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "quote-match",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 8111",
+    "build": "next build",
+    "start": "next start -p 8111",
+    "test": "tsx --test lib/quote.test.ts"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.11.1",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^20.19.43",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "tsx": "^4.23.18",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,3 @@
+{% extends "studio/base.html" %}{% block title %}작품 | 터무늬 건축사사무소{% endblock %}
+{% block main %}<div class="top"><h1>작품</h1><nav class="tabs"><a href="?" {% if not kind %}class="on"{% endif %}>전체</a>{% for v, n in kinds %}<a href="?kind={{ v }}" {% if kind == v %}class="on"{% endif %}>{{ n }}</a>{% endfor %}</nav></div>
+<section class="grid two">{% for w in works %}{% include "studio/card.html" %}{% empty %}<p>아직 공개한 작품이 없습니다.</p>{% endfor %}</section>{% endblock %}

@@ -1,0 +1,4 @@
+{% extends "studio/base.html" %}{% block title %}{{ work.title }} | 터무늬 건축사사무소{% endblock %}{% block description %}{{ work.summary }}{% endblock %}
+{% block main %}<img class="wide" src="{{ work.picture }}" alt="{{ work.title }}"><section class="detail"><div><h1>{{ work.title }}</h1><p class="sum">{{ work.summary }}</p>{{ work.body|linebreaks }}</div>
+<dl><dt>위치</dt><dd>{{ work.place }}</dd><dt>용도</dt><dd>{{ work.get_kind_display }}</dd><dt>연면적</dt><dd>{{ work.area }}㎡</dd><dt>구조</dt><dd>{{ work.structure }}</dd><dt>준공</dt><dd>{{ work.year }}년</dd></dl></section>
+<a class="next" href="{% url 'work' next.pk %}"><small>다음 작품</small><b>{{ next.title }}</b></a>{% endblock %}

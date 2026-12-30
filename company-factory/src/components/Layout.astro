@@ -1,0 +1,16 @@
+---
+import '../style.css'
+import { t } from '../content.js'
+const { lang, title, path = '/' } = Astro.props
+const c = t[lang], base = lang === 'en' ? '/en/' : '/', other = lang === 'en' ? path : '/en' + path
+---
+<!doctype html>
+<html lang={lang}>
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>{title ?? c.title}</title><meta name="description" content={c.desc} /><meta property="og:title" content={title ?? c.title} /><meta property="og:description" content={c.desc} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} /><link rel="alternate" hreflang="ko" href={new URL(path, Astro.site)} /><link rel="alternate" hreflang="en" href={new URL('/en' + path, Astro.site)} /></head>
+  <body>
+    <header><a class="logo" href={base}>{c.name}</a><nav><a href={base + '#products'}>{c.nav.products}</a><a href={base + '#quality'}>{c.nav.quality}</a><a href={base + '#contact'}>{c.nav.contact}</a></nav><a class="lang" href={other} hreflang={lang === 'en' ? 'ko' : 'en'}>{c.other}</a></header>
+    <main><slot /></main>
+    <footer><b>{c.name}</b><span>{c.info[0][1]} · {c.info[1][1]}</span><span>{c.foot}</span></footer>
+  </body>
+</html>

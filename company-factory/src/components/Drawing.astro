@@ -1,0 +1,13 @@
+---
+// 부품을 도면처럼 그린다. 굵은 선은 외형, 가는 선은 중심선과 치수선.
+const { name } = Astro.props
+const ring = (n, r) => Array.from({ length: n }, (_, i) => [160 + Math.cos(i / n * Math.PI * 2 - Math.PI / 2) * r, 110 + Math.sin(i / n * Math.PI * 2 - Math.PI / 2) * r])
+const N = 24, p = (a, r) => (160 + Math.cos(a) * r).toFixed(1) + ' ' + (110 + Math.sin(a) * r).toFixed(1)
+const teeth = 'M' + Array.from({ length: N }, (_, i) => { const a = i / N * Math.PI * 2, s = Math.PI * 2 / N; return [p(a, 68), p(a + s * .28, 68), p(a + s * .4, 82), p(a + s * .72, 82), p(a + s * .84, 68)].join('L') }).join('L') + 'Z'
+---
+<svg viewBox="0 0 320 220" class="drawing" aria-hidden="true">
+  {name === 'shaft' && <Fragment><path class="fill" d="M34 92h40v-14h52v-16h84v16h46v14h32v36h-32v14h-46v16h-84v-16H74v-14H34z" /><path class="line" d="M74 92v36M126 78v64M210 78v64M256 92v36M40 92v36M282 92v36" /><path class="line" d="M140 104h44a6 6 0 0 1 0 12h-44a6 6 0 0 1 0-12z" /><path class="axis" d="M18 110h286" /><path class="dim" d="M126 58V28M210 58V28M126 34h84M34 132v58M288 132v58M34 184h254" /><path class="tip" d="m126 34 8-3v6zM210 34l-8-3v6zM34 184l8-3v6zM288 184l-8-3v6z" /><text x="168" y="28">84</text><text x="161" y="178">254</text></Fragment>}
+  {name === 'gear' && <Fragment><path class="fill" d={teeth} /><circle class="line" cx="160" cy="110" r="50" /><circle class="line" cx="160" cy="110" r="30" />{ring(6, 40).map(c => <circle class="hole" cx={c[0]} cy={c[1]} r="5.5" />)}<path class="hole" d="M154 93.500v-6h12v6a17.500 17.500 0 1 1-12 0z" /><circle class="axis" cx="160" cy="110" r="75" /><path class="axis" d="M62 110h196M160 12v196" /><path class="dim" d="M213 57l36-32h38" /><text x="268" y="20">M3 Z24</text></Fragment>}
+  {name === 'flange' && <Fragment><circle class="fill" cx="160" cy="110" r="86" /><circle class="line" cx="160" cy="110" r="46" /><circle class="hole" cx="160" cy="110" r="32" />{ring(8, 66).map(c => <circle class="hole" cx={c[0]} cy={c[1]} r="7.500" />)}<circle class="axis" cx="160" cy="110" r="66" /><path class="axis" d="M60 110h200M160 10v200" /><path class="dim" d="M212 68l36-34h44" /><text x="270" y="28">8-Ø15</text></Fragment>}
+  {name === 'housing' && <Fragment><path class="fill" d="M44 186v-34h34V92a82 62 0 0 1 164 0v60h34v34z" /><path class="line" d="M78 152h164" /><circle class="line" cx="160" cy="98" r="48" /><circle class="hole" cx="160" cy="98" r="34" />{[[118, 56], [202, 56], [118, 140], [202, 140]].map(c => <circle class="hole" cx={c[0]} cy={c[1]} r="4.500" />)}<path class="axis" d="M60 98h200M160 22v176M61 144v50M259 144v50" /><path class="dim" d="M184 74l40-46h44" /><text x="250" y="22">Ø68 H7</text></Fragment>}
+</svg>

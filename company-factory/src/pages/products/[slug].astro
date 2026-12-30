@@ -1,0 +1,6 @@
+---
+import Product from '../../components/Product.astro'
+import { products } from '../../content.js'
+export const getStaticPaths = () => products.map(p => ({ params: { slug: p.slug }, props: { p } }))
+---
+<Product lang="ko" p={Astro.props.p} />

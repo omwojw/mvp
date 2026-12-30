@@ -1,0 +1,7 @@
+{% load static %}<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{% block title %}터무늬 건축사사무소{% endblock %}</title><meta name="description" content="{% block description %}땅의 생김새에서 시작하는 건축사사무소{% endblock %}"><link rel="stylesheet" href="{% static 'studio/style.css' %}"></head>
+<body><header><a href="{% url 'home' %}" class="logo">터무늬</a><nav><a href="{% url 'works' %}">작품</a><a href="{% url 'journal' %}">소식</a><a href="{% url 'contact' %}">상담</a></nav></header>
+<main>{% block main %}{% endblock %}</main>
+<footer><b>터무늬 건축사사무소</b><span>서울시 가상구 언덕길 00</span><span>02-000-0000</span><span>포트폴리오 시연용 가상 회사입니다</span></footer></body>
+</html>

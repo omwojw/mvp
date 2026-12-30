@@ -1,0 +1,2 @@
+{% extends "studio/base.html" %}{% block title %}소식 | 터무늬 건축사사무소{% endblock %}
+{% block main %}<div class="top"><h1>소식</h1></div><section class="news single"><div>{% for p in posts %}<a href="{% url 'post' p.pk %}"><time>{{ p.date|date:"Y. n. j." }}</time><b>{{ p.title }}</b></a>{% endfor %}</div></section>{% endblock %}

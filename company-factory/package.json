@@ -1,0 +1,13 @@
+{
+  "name": "company-factory",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --port 8112",
+    "build": "astro build",
+    "start": "astro preview --port 8112"
+  },
+  "dependencies": {
+    "astro": "^5.18.2"
+  }
+}

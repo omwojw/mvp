@@ -1,0 +1,1 @@
+<a class="card" href="{% url 'work' w.pk %}"><img src="{{ w.picture }}" alt="{{ w.title }}" loading="lazy"><h3>{{ w.title }}</h3><p>{{ w.summary }}</p><small>{{ w.get_kind_display }} · {{ w.place }} · {{ w.year }}</small></a>
