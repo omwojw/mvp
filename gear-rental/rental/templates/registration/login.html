@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block body %}<form class="panel login" method="post">{% csrf_token %}<h1>로그인</h1>{% if form.errors %}<p class="bad">아이디 또는 비밀번호가 맞지 않습니다.</p>{% endif %}
+<label>아이디<input name="username" autocomplete="username" required></label><label>비밀번호<input name="password" type="password" autocomplete="current-password" required></label><input type="hidden" name="next" value="{{ next }}"><button class="primary">로그인</button>
+<small>시연 계정: 고객 demo, 직원 staff (비밀번호 demo1234)</small></form>{% endblock %}

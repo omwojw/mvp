@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% load humanize %}{% block body %}<h1>장바구니</h1>
+{% if not items %}<p class="panel">담은 장비가 없습니다. <a class="link" href="{% url 'products' %}">장비 둘러보기</a></p>{% else %}
+<div class="split"><div><section class="panel">{% include "period.html" %}</section>
+{% for i in items %}<article class="row panel">{% include "art.html" with art=i.art %}<div><b>{{ i.name }}</b><small>{{ i.daily|intcomma }}원 × {{ days }}일 · 보증금 {{ i.deposit|intcomma }}원</small>
+  <span class="{% if i.short %}bad{% else %}ok{% endif %}">{% if i.short %}이 기간에는 {{ i.left }}개만 가능합니다{% else %}대여 가능 (남은 수량 {{ i.left }}개){% endif %}</span></div>
+  <form method="post" action="{% url 'cart_set' i.id %}">{% csrf_token %}<select name="qty" aria-label="{{ i.name }} 수량" onchange="this.form.submit()">{% for n in i.options %}<option value="{{ n }}" {% if n == i.qty %}selected{% endif %}>{% if n %}{{ n }}개{% else %}삭제{% endif %}</option>{% endfor %}</select></form>
+  <strong>{{ i.fee|intcomma }}원</strong></article>{% endfor %}</div>
+<form class="panel pay" method="post" action="{% url 'checkout' %}">{% csrf_token %}<h2>결제 정보</h2>
+  {% if user.is_authenticated %}<label>수령인<input name="name" maxlength="30" value="{{ user.first_name }}" required></label><label>연락처<input name="phone" maxlength="20" value="010-1234-5678" required></label>{% endif %}
+  <dl><dt>기간</dt><dd>{{ start|date:"n/j(D)" }} – {{ end|date:"n/j(D)" }}</dd><dt>대여료</dt><dd>{{ fee|intcomma }}원</dd><dt>보증금</dt><dd>{{ deposit|intcomma }}원</dd></dl>
+  <div class="total"><span>결제 금액</span><b>{{ total|intcomma }}원</b></div>
+  {% if user.is_authenticated %}<button class="primary" {% if blocked %}disabled{% endif %}>{% if blocked %}수량을 조정해 주세요{% else %}결제하고 예약하기{% endif %}</button>
+  {% else %}<a class="primary" href="{% url 'login' %}?next={% url 'cart' %}">로그인하고 예약하기</a>{% endif %}
+  <small>보증금은 반납 후 연체료와 파손 비용을 뺀 금액을 돌려드립니다.</small></form></div>{% endif %}{% endblock %}

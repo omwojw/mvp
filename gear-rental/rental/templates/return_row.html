@@ -1,0 +1,3 @@
+{% load humanize %}<div class="job"><div><b>{{ r.name }}</b><small>{{ r.phone }}</small>{% if r.late_days %}<span class="tag late">{{ r.late_days }}일 연체</span>{% else %}<span class="tag OUT">오늘 반납</span>{% endif %}
+<p>{% for i in r.live_items %}{{ i.product.name }} {{ i.qty }}개{% if not forloop.last %}, {% endif %}{% endfor %}</p><small>보증금 {{ r.deposit|intcomma }}원{% if r.late_days %} · 연체료 {{ r.expected_late_fee|intcomma }}원{% endif %}</small></div>
+<form method="post" action="{% url 'return' r.id %}">{% csrf_token %}<input type="number" name="damage" min="0" step="1000" placeholder="파손 비용" aria-label="{{ r.name }} 파손 비용"><button class="primary">반납 완료</button></form></div>

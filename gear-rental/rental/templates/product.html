@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% load humanize %}{% block body %}
+<div class="detail"><div><div class="stage">{% include "art.html" with art=item.art %}</div><h1>{{ item.name }}</h1><p>{{ item.about }}</p>
+  <dl><dt>하루 대여료</dt><dd>{{ item.daily|intcomma }}원</dd><dt>보증금</dt><dd>{{ item.deposit|intcomma }}원</dd><dt>매장 보유</dt><dd>{{ item.stock }}개</dd></dl></div>
+<div><section class="panel"><h2>날짜별 남은 수량</h2><div class="cal">{% for w in "일월화수목금토" %}<small>{{ w }}</small>{% endfor %}
+  {% for c in calendar %}<span class="{% if c.past %}past{% elif not c.left %}none{% endif %} {% if c.on %}on{% endif %}"><i>{{ c.day|date:"n/j" }}</i><b>{% if c.past %}-{% elif c.left %}{{ c.left }}개{% else %}마감{% endif %}</b></span>{% endfor %}</div></section>
+<section class="panel">{% include "period.html" %}
+  <form method="post" action="{% url 'cart_set' item.id %}" class="add">{% csrf_token %}
+  {% if item.left %}<label>수량<select name="qty">{% for n in options %}<option>{{ n }}</option>{% endfor %}</select></label><span><small>1개 {{ days }}일 대여료</small><b>{{ total|intcomma }}원</b></span><button class="primary">장바구니 담기</button>
+  {% else %}<p>선택한 기간에는 남은 장비가 없습니다. 다른 날짜를 골라 주세요.</p>{% endif %}</form></section></div></div>{% endblock %}

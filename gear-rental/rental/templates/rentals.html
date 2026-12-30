@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% load humanize %}{% block body %}<h1>내 대여</h1><p>수령 전이라면 품목별로 취소할 수 있습니다.</p>
+{% for r in rentals %}<section class="panel rental"><div class="top"><span class="tag {{ r.status }}">{{ r.get_status_display }}</span><b>{{ r.start|date:"n월 j일 (D)" }} – {{ r.end|date:"n월 j일 (D)" }}</b><small>{{ r.days }}일</small>
+  <span class="sum">대여료 <b>{{ r.fee|intcomma }}원</b>{% if r.refunded %} · 환불 <b>{{ r.refunded|intcomma }}원</b>{% endif %}{% if r.status == "RETURNED" %} · 연체료 <b>{{ r.late_fee|intcomma }}원</b> · 보증금 환불 <b>{{ r.deposit_refund|intcomma }}원</b>{% elif r.deposit %} · 보증금 <b>{{ r.deposit|intcomma }}원</b>{% endif %}</span></div>
+  {% for i in r.items.all %}<div class="line {% if i.cancelled %}gone{% endif %}">{% include "art.html" with art=i.product.art %}<b>{{ i.product.name }}</b><small>{{ i.qty }}개</small><span>{{ i.fee|intcomma }}원</span>
+    {% if i.cancelled %}<em>취소 · {{ i.refunded|intcomma }}원 환불</em>{% elif r.cancelable %}<form method="post" action="{% url 'cancel' i.id %}" onsubmit="return confirm('대여료 {{ i.expected_refund|intcomma }}원과 보증금 전액이 환불됩니다. 취소할까요?')">{% csrf_token %}<button class="ghost">품목 취소 ({{ r.refund_rate }}% 환불)</button></form>{% endif %}</div>{% endfor %}</section>
+{% empty %}<p class="panel">아직 대여 내역이 없습니다.</p>{% endfor %}{% endblock %}

@@ -1,0 +1,6 @@
+<form class="period" method="get">
+  <label>수령일<input type="date" name="start" value="{{ start|date:'Y-m-d' }}" min="{{ today|date:'Y-m-d' }}" required></label><i>→</i>
+  <label>반납일<input type="date" name="end" value="{{ end|date:'Y-m-d' }}" min="{{ today|date:'Y-m-d' }}" required></label>
+  <span><small>대여 기간</small><b>{{ days }}일</b></span>
+  {% if category %}<input type="hidden" name="category" value="{{ category }}">{% endif %}<button class="primary">기간 적용</button>
+</form>

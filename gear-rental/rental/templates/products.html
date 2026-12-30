@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% load humanize %}{% block body %}
+<section class="hero"><h1>필요한 날만,<br>제대로 된 장비로</h1><p>날짜를 고르면 그 기간에 빌릴 수 있는 수량을 바로 보여드립니다.</p>{% include "period.html" %}</section>
+<div class="chips"><a href="?" {% if not category %}class="on"{% endif %}>전체</a>{% for c in categories %}<a href="?category={{ c|urlencode }}" {% if c == category %}class="on"{% endif %}>{{ c }}</a>{% endfor %}</div>
+<div class="cards">{% for p in products %}<a class="gear {% if not p.left %}soldout{% endif %}" href="{% url 'product' p.id %}">
+  {% include "art.html" with art=p.art %}<span class="left {% if not p.left %}none{% elif p.left <= 2 %}low{% endif %}">{% if p.left %}{{ p.left }}개 남음{% else %}예약 마감{% endif %}</span>
+  <b>{{ p.name }}</b><span><strong>{{ p.daily|intcomma }}원</strong><small>/일</small></span><small>{{ days }}일 {{ p.total|intcomma }}원 · 보증금 {{ p.deposit|intcomma }}원</small></a>{% endfor %}</div>
+{% endblock %}

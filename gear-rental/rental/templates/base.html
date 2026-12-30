@@ -1,0 +1,15 @@
+{% load static %}<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>기어박스</title><link rel="stylesheet" href="{% static 'style.css' %}"></head>
+<body>
+{% url 'products' as u1 %}{% url 'cart' as u2 %}{% url 'rentals' as u3 %}{% url 'staff' as u4 %}
+<header><a class="logo" href="{{ u1 }}">기어박스</a>
+  <nav><a href="{{ u1 }}" {% if request.path == u1 or '/gear/' in request.path %}class="on"{% endif %}>장비 찾기</a>
+    <a href="{{ u2 }}" {% if request.path == u2 %}class="on"{% endif %}>장바구니{% if cart_count %} <b>{{ cart_count }}</b>{% endif %}</a>
+    <a href="{{ u3 }}" {% if request.path == u3 %}class="on"{% endif %}>내 대여</a>
+    {% if user.is_staff %}<a href="{{ u4 }}" {% if request.path == u4 %}class="on"{% endif %}>매장 관리</a>{% endif %}</nav>
+  {% if user.is_authenticated %}<form method="post" action="{% url 'logout' %}">{% csrf_token %}<span>{{ user.first_name }}님</span><button class="text">로그아웃</button></form>
+  {% else %}<a href="{% url 'login' %}">로그인</a>{% endif %}
+</header>
+<main>{% for m in messages %}<p class="note {{ m.tags }}" role="status">{{ m }}</p>{% endfor %}{% block body %}{% endblock %}</main>
+</body></html>

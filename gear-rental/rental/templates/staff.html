@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% load humanize %}{% block body %}<h1>매장 관리 <small>{{ today|date:"n월 j일 (D)" }}</small></h1>
+<div class="stats"><div><small>오늘 수령</small><b>{{ pickups|length }}건</b></div><div><small>오늘 반납</small><b>{{ due|length }}건</b></div><div class="{% if late %}alert{% endif %}"><small>연체</small><b>{{ late|length }}건</b></div><div><small>대여 중인 장비</small><b>{{ out }} / {{ stock }}개</b></div></div>
+<div class="desk"><section class="panel"><h2>반납 처리</h2>{% for r in late %}{% include "return_row.html" %}{% endfor %}{% for r in due %}{% include "return_row.html" %}{% endfor %}{% if not late and not due %}<p>오늘 반납할 장비가 없습니다.</p>{% endif %}</section>
+<section class="panel"><h2>수령 처리</h2>{% for r in pickups %}<div class="job"><div><b>{{ r.name }}</b><small>{{ r.phone }}</small><p>{% for i in r.live_items %}{{ i.product.name }} {{ i.qty }}개{% if not forloop.last %}, {% endif %}{% endfor %}</p></div>
+  <form method="post" action="{% url 'pickup' r.id %}">{% csrf_token %}<button class="primary">수령 완료</button></form></div>{% empty %}<p>오늘 수령할 예약이 없습니다.</p>{% endfor %}</section></div>
+<section class="panel"><h2>2주 재고 현황 <small>날짜별 남은 수량</small></h2><div class="scroll"><table><thead><tr><th>장비</th>{% for d in days %}<th>{{ d|date:"j" }}<br><small>{{ d|date:"D" }}</small></th>{% endfor %}</tr></thead>
+  <tbody>{% for g in grid %}<tr><th>{{ g.item.name }} <small>{{ g.item.stock }}개</small></th>{% for c in g.cells %}<td><span class="{{ c.level }}">{{ c.left }}</span></td>{% endfor %}</tr>{% endfor %}</tbody></table></div></section>{% endblock %}
