@@ -1,0 +1,32 @@
+CREATE TABLE IF NOT EXISTS users (
+  id BIGINT PRIMARY KEY, login VARCHAR(30) UNIQUE, pw_hash VARCHAR(100), name VARCHAR(30), role VARCHAR(10)
+);
+CREATE TABLE IF NOT EXISTS partner (
+  id BIGINT PRIMARY KEY, name VARCHAR(60), type VARCHAR(10), manager VARCHAR(30), phone VARCHAR(20), terms_days INT
+);
+-- 재고는 어떤 경우에도 음수가 될 수 없다.
+CREATE TABLE IF NOT EXISTS item (
+  id BIGINT PRIMARY KEY, code VARCHAR(20) UNIQUE, name VARCHAR(60), spec VARCHAR(60), unit VARCHAR(10),
+  supplier_id BIGINT REFERENCES partner(id), cost BIGINT, price BIGINT, safety INT, on_hand INT DEFAULT 0 NOT NULL CHECK (on_hand >= 0)
+);
+CREATE TABLE IF NOT EXISTS orders (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY, no VARCHAR(20) UNIQUE, kind VARCHAR(10) NOT NULL, partner_id BIGINT NOT NULL REFERENCES partner(id),
+  order_date DATE NOT NULL, due_date DATE NOT NULL, status VARCHAR(10) NOT NULL, created_by VARCHAR(30), approved_by VARCHAR(30)
+);
+CREATE TABLE IF NOT EXISTS order_line (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY, order_id BIGINT NOT NULL REFERENCES orders(id), item_id BIGINT NOT NULL REFERENCES item(id),
+  qty INT NOT NULL CHECK (qty > 0), done INT DEFAULT 0 NOT NULL, price BIGINT NOT NULL CHECK (price >= 0), CHECK (done BETWEEN 0 AND qty)
+);
+-- 재고 수불부: 재고가 바뀔 때마다 한 줄씩 쌓고 수정하지 않는다.
+CREATE TABLE IF NOT EXISTS stock_move (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY, item_id BIGINT NOT NULL REFERENCES item(id), moved_on DATE NOT NULL, kind VARCHAR(10) NOT NULL,
+  qty INT NOT NULL, balance INT NOT NULL, ref VARCHAR(100), worker VARCHAR(30)
+);
+CREATE TABLE IF NOT EXISTS invoice (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY, order_id BIGINT NOT NULL REFERENCES orders(id), partner_id BIGINT NOT NULL REFERENCES partner(id),
+  kind VARCHAR(10) NOT NULL, issued_on DATE NOT NULL, due_on DATE NOT NULL, supply BIGINT NOT NULL, vat BIGINT NOT NULL,
+  settled BIGINT DEFAULT 0 NOT NULL, CHECK (settled BETWEEN 0 AND supply + vat)
+);
+CREATE TABLE IF NOT EXISTS payment (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY, partner_id BIGINT NOT NULL REFERENCES partner(id), paid_on DATE NOT NULL, amount BIGINT NOT NULL CHECK (amount > 0), worker VARCHAR(30)
+);

@@ -1,0 +1,6 @@
+.gradle/
+build/
+data/
+node_modules/
+src/main/resources/static/
+.DS_Store
