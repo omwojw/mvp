@@ -64,3 +64,4 @@ td .free:hover { background: #f0f5f2 } td .busy { background: #cfead9; color: #0
 td .first { border-top: 3px solid var(--g) } td .block.first { border-color: #8c9690 } td .sel { background: var(--g); color: #fff } td .free.sel { background: #b9f24b }
 .detail h2 { margin: 6px 0 } .detail p { color: var(--sub); font-size: 14px } .detail dl { margin-bottom: 18px } .detail .primary { margin-top: 16px }
 @media (max-width: 1000px) { .book, .admin { grid-template-columns: 1fr } .days { overflow-x: auto; grid-template-columns: repeat(14, 56px) } .mine { grid-template-columns: 1fr } .stats { grid-template-columns: 1fr 1fr } .grid { overflow-x: auto } .grid table { min-width: 720px } .bar { gap: 12px } .who { display: none } }
+@media (max-width: 480px) { .bar, main { padding-left: 16px; padding-right: 16px } .logo { font-size: 17px } nav { gap: 0; justify-content: flex-end } nav button { padding: 8px 9px; font-size: 14px; white-space: nowrap } }

@@ -35,3 +35,4 @@ label { display: grid; font-size: 13px; font-weight: 600; color: var(--sub); mar
 .head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap }
 table { width: 100%; border-collapse: collapse } th { text-align: right; font-size: 13px; color: var(--sub); padding: 0 8px 10px } td { text-align: right; border-top: 1px solid var(--line); padding: 11px 8px; height: 62px } th:first-child, td:first-child { text-align: left }
 @media (max-width: 860px) { .hero .art { display: none } header { flex-wrap: wrap; gap: 12px } nav { order: 3; flex-basis: 100%; gap: 16px } .cards, .detail, .split { grid-template-columns: minmax(0, 1fr) } .stats { grid-template-columns: 1fr 1fr } .mine { grid-template-columns: 90px 1fr } .panel { overflow-x: auto } }
+@media (max-width: 480px) { .hero { padding: 28px 24px; word-break: keep-all } .hero h1 { font-size: 28px } }
